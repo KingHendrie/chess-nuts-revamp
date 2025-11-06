@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">
+  <g fill="#ffffff" stroke="#111111" stroke-width="1.5" stroke-linejoin="round">
+    <!-- mitre with diagonal slit -->
+    <path d="M22.5 10c-4 2-8 6-10 12 6 2 14 2 20 0-2-6-6-10-10-12z" />
+    <path d="M17 20c4 1 6 1 11-1" fill="none" stroke="#111111" stroke-width="1.2" />
+    <path d="M18 28c2 2 8 2 10 0" />
+  </g>
+</svg>

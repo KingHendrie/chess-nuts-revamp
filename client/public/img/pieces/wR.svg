@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">
+  <g fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linejoin="round">
+    <!-- battlements -->
+    <rect x="10" y="8" width="25" height="5" rx="1" />
+    <rect x="11" y="8" width="5" height="5" rx="0.8" />
+    <rect x="19" y="8" width="7" height="5" rx="0.8" />
+    <rect x="28" y="8" width="7" height="5" rx="0.8" />
+    <!-- tower body -->
+    <path d="M12 13v14c4 2 16 2 21 0V13H12z" />
+    <!-- base -->
+    <rect x="13" y="30" width="18" height="4" rx="1.2" />
+  </g>
+</svg>

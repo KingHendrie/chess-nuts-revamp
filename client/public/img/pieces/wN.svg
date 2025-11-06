@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">
+  <g fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linejoin="round">
+    <!-- stylized horse head -->
+    <path d="M14 30c3-6 7-10 10-10 3 0 6 3 8 8 0 0-3 4-8 5-6 1-10 0-10-3z" />
+    <path d="M18 20c1-1 4-3 6-1" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round" />
+    <circle cx="20" cy="18" r="1.6" fill="#111111" />
+  </g>
+</svg>
