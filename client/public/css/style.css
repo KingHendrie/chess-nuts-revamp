@@ -1,0 +1,163 @@
+body {
+    font-family: Arial, Helvetica, sans-serif; background: #fff; color: #333; 
+}
+
+#main-container {
+    max-width: 800px;
+    margin: auto;
+    background-color: #444;
+    padding: 20px; 
+}
+
+#login-view, #lobby-view, #game-view {
+    text-align: center;
+}
+
+input, button {
+    padding: 10px; margin: 5px; border-radius: 4px; border: 1px solid #555;
+}
+
+button {
+    cursor: pointer;
+    background-color: #5a5a5a;
+    color: white;
+}
+
+/* Modern dark theme for ChessNuts client */
+:root{
+    --bg:#0f1720;
+    --card:#111827;
+    --muted:#9CA3AF;
+    --accent:#60A5FA;
+    --accent-2:#7C3AED;
+    --success:#10B981;
+    --danger:#EF4444;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+body{background:linear-gradient(180deg,#071021 0%,#0b1220 100%);color:#e6eef8;-webkit-font-smoothing:antialiased}
+.container{max-width:1100px;margin:32px auto;padding:24px}
+.card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(2,6,23,.6);border:1px solid rgba(255,255,255,.02)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{margin:0;font-size:20px;color:var(--accent)}
+
+/* Dashboard specific styles */
+.dashboard-card{ padding:18px 22px; }
+.dashboard-header{ display:flex; justify-content:space-between; align-items:center; gap:18px; }
+.brand{ font-weight:700; font-size:22px; }
+.muted{ color:var(--muted); font-size:13px; }
+.user-box{ display:flex; align-items:center; }
+.user-info{ display:flex; gap:10px; align-items:center; }
+.avatar{ width:44px; height:44px; border-radius:8px; background:linear-gradient(135deg,#3b82f6,#8b5cf6); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; }
+
+.dashboard-actions{ margin-top:14px; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:14px; }
+.action-card{ text-align:left; padding:14px; border-radius:8px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03); cursor:pointer; transition: transform .12s ease, box-shadow .12s ease; }
+.action-card:hover{ transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+.action-title{ font-weight:600; font-size:16px; }
+.action-sub{ font-size:13px; color:var(--muted); margin-top:6px }
+.action-card.danger{ background: linear-gradient(180deg, rgba(255,107,107,0.06), rgba(255,107,107,0.03)); border-color: rgba(255,107,107,0.14); }
+
+/* Lobby and game area tweaks when embedded in dashboard */
+#lobby-view, #game-view{ margin-top:18px }
+/* Auth forms */
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.auth-form{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:8px}
+.auth-form h2{margin:0 0 12px 0;color:#fff}
+.auth-form input{width:100%;padding:10px 12px;margin:8px 0;border-radius:8px;border:1px solid rgba(255,255,255,.04);background:transparent;color:#e6eef8}
+.auth-form button{width:100%;padding:10px;border-radius:8px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;font-weight:600;cursor:pointer}
+.link{color:var(--accent);text-decoration:none}
+
+/* Lobby and Game */
+.flex{display:flex;gap:20px}
+.sidebar{width:320px}
+.main{flex:1}
+#board{max-width:560px;margin:0 auto}
+
+#chat-container{margin-top:12px}
+#chat-messages{height:200px;overflow:auto;padding:8px;background:rgba(255,255,255,0.02);border-radius:8px}
+#chat-messages div{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.02)}
+
+/* Queue/status */
+#queue-status{color:var(--muted);margin-top:8px}
+
+/* Admin live log */
+#log-box{height:300px;overflow-y:scroll;background:#0b1220;border:1px solid rgba(255,255,255,.03);padding:10px;border-radius:6px;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:900px){.auth-grid{grid-template-columns:1fr}.sidebar{width:100%}.flex{flex-direction:column}}
+
+button:hover {
+    background-color: #6a6a6a;
+}
+
+.error {
+    color: #ff8a8a;
+}
+
+#game-view {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#board {
+    margin: 20px;
+}
+
+#chat-container {
+    width: 300px;
+    margin-left: 20px;
+    border: 1px solid #555;
+    padding: 10px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Play page layout: board left, chat right */
+.game-layout{display:flex;gap:18px;align-items:flex-start}
+.board-container{flex:1;min-width:300px}
+.chat-area{width:320px}
+
+#chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    background-color: #2c2c2c;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+#chat-form {
+    display: flex;
+}
+
+/* Server/system chat messages */
+.server-message {
+    color: #fbbf24; /* yellow */
+    background: rgba(251,191,36,0.06);
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+
+#chat-input {
+    flex-grow: 1;
+}
+
+/* Ensure piece images scale cleanly inside the board squares */
+.chessboard .piece, .board-container .piece, .chessboard img {
+    max-width: 100%;
+    height: auto !important;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Slight drop shadow for white pieces to help them pop on dark squares */
+.chessboard .piece.white {
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,0.25));
+}
+
+/* Subtle highlight for black pieces */
+.chessboard .piece.black {
+    filter: brightness(0.95);
+}
