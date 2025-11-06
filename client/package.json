@@ -1,0 +1,18 @@
+{
+  "name": "chess-nuts-client",
+  "version": "1.0.0",
+  "description": "Client application for Multiplayer Online Chess",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "ejs": "^3.1.6",
+    "express": "^4.17.3"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.15"
+  }
+}

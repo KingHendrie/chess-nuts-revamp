@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - ChessNuts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>Leaderboard</h1>
+                <p class="muted">Top players by ELO</p>
+            </header>
+            <main>
+                <div id="leaderboard-list" class="card">
+                    <p class="muted">Loading...</p>
+                </div>
+                <p style="margin-top:12px"><a class="link" href="/dashboard">Back to dashboard</a></p>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        const API_URL = "<%- API_URL %>";
+    </script>
+    <script>
+        // Auth guard: redirect to login if no token
+        (function () {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return window.location.href = '/';
+            } catch (e) {
+                return window.location.href = '/';
+            }
+        })();
+
+        // Fetch leaderboard
+        (function () {
+            const token = localStorage.getItem('token');
+            const target = document.getElementById('leaderboard-list');
+            fetch(`${API_URL}/api/leaderboard`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            }).then(async res => {
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    toastr.error(err.error || 'Failed to load leaderboard');
+                    target.innerHTML = '<p class="muted">Failed to load leaderboard.</p>';
+                    return;
+                }
+                const data = await res.json();
+                if (!Array.isArray(data)) {
+                    target.innerHTML = '<p class="muted">No leaderboard data.</p>';
+                    return;
+                }
+                const list = document.createElement('ol');
+                data.forEach(player => {
+                    const li = document.createElement('li');
+                    li.textContent = `${player.username} — ELO: ${player.elo}`;
+                    list.appendChild(li);
+                });
+                target.innerHTML = '';
+                target.appendChild(list);
+            }).catch(err => {
+                console.error('Failed to fetch leaderboard', err);
+                toastr.error('Network error while loading leaderboard');
+                target.innerHTML = '<p class="muted">Network error while loading leaderboard.</p>';
+            });
+        })();
+    </script>
+</body>
+</html>

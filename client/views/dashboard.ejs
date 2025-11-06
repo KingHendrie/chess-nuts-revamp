@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ChessNuts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card dashboard-card" id="dashboard-card">
+            <header class="dashboard-header">
+                <div>
+                    <h1 class="brand">ChessNuts</h1>
+                    <p class="muted">Play rated games, climb the leaderboard, and challenge friends.</p>
+                </div>
+                <div class="user-box">
+                    <div class="user-info">
+                        <div class="avatar">CN</div>
+                        <div>
+                            <div id="dash-username">Guest</div>
+                            <div class="muted">ELO: <span id="dash-user-elo">—</span></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <h2>Dashboard</h2>
+                <p class="muted">Choose what you'd like to do:</p>
+
+                <div class="dashboard-actions">
+                    <button type="button" class="action-card" id="go-lobby">
+                        <div class="action-title">Find Opponent</div>
+                        <div class="action-sub">Join the public queue</div>
+                    </button>
+
+                    <button type="button" class="action-card" id="play-ai">
+                        <div class="action-title">Play vs Computer</div>
+                        <div class="action-sub">Practice offline against Stockfish</div>
+                    </button>
+
+                    <button type="button" class="action-card" id="create-private">
+                        <div class="action-title">Create Private Game</div>
+                        <div class="action-sub">Invite a friend with a code</div>
+                    </button>
+
+                    <button type="button" class="action-card" id="view-leaderboard">
+                        <div class="action-title">Leaderboard</div>
+                        <div class="action-sub">See top players</div>
+                    </button>
+
+                    <button type="button" class="action-card" id="view-history">
+                        <div class="action-title">Your Games</div>
+                        <div class="action-sub">View your recent games</div>
+                    </button>
+
+                    <button type="button" class="action-card danger" id="logout">
+                        <div class="action-title">Logout</div>
+                        <div class="action-sub">Sign out of your account</div>
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Game UI lives on /play now; dashboard only links to actions -->
+        
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.js"></script>
+    <script>
+        const API_URL = "<%- API_URL %>";
+    </script>
+    <script>
+        // Client-side guard: if not authenticated, redirect to login page
+        (function () {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    // Not logged in — send back to login
+                    window.location.href = '/';
+                }
+            } catch (e) {
+                // If localStorage is unavailable for any reason, also redirect
+                window.location.href = '/';
+            }
+        })();
+    </script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

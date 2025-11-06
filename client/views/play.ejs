@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Play - ChessNuts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>Play</h1>
+                <p class="muted">Find opponents and play rated games.</p>
+            </header>
+            <main>
+                <div class="flex">
+                    <div class="sidebar">
+                        <h3>Welcome, <span id="welcome-username"></span></h3>
+                        <p>ELO: <span id="user-elo"></span></p>
+                        <button id="find-match-btn">Find Match</button>
+                        <button id="leave-queue-btn" style="display:none">Leave Queue</button>
+                        <p id="queue-status"></p>
+                        <p style="margin-top:12px"><a class="link" href="/dashboard">Back to dashboard</a></p>
+                    </div>
+                    <div class="main">
+                        <div id="game-area">
+                            <div class="game-layout">
+                                <div class="board-container">
+                                    <div id="game-info">
+                                        <p>Opponent: <span id="opponent-username"></span> (<span id="opponent-elo"></span>)</p>
+                                        <p>You are playing as <span id="player-color"></span>.</p>
+                                        <p id="game-status"></p>
+                                    </div>
+                                    <div id="board"></div>
+                                    <div style="margin-top:12px">
+                                        <button id="forfeit-btn" class="danger">Forfeit / End Game</button>
+                                    </div>
+                                </div>
+                                <aside class="chat-area">
+                                    <div id="chat-container">
+                                        <h3>Chat</h3>
+                                        <div id="chat-messages"></div>
+                                        <form id="chat-form">
+                                            <input type="text" id="chat-input" placeholder="Say something...">
+                                            <button type="submit">Send</button>
+                                        </form>
+                                    </div>
+                                </aside>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.js"></script>
+    <script>
+        const API_URL = "<%- API_URL %>";
+    </script>
+    <script src="/js/play.js"></script>
+</body>
+</html>
