@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Nuts - API Server Status</title>
+    <style>
+        body { font-family: sans-serif; background-color: #2c2c2c; color: #f0f0f0; padding: 20px; }
+        h1, h2 { color: #4CAF50; }
+        #live-stats { background-color: #333; border: 1px solid #444; padding: 15px; border-radius: 8px; }
+        ul { list-style-type: none; padding: 0; }
+        li { background-color: #3a3a3a; margin-bottom: 8px; padding: 10px; border-radius: 4px; }
+        #log-box {
+            height: 300px;
+            overflow-y: scroll;
+            background-color: #222;
+            border: 1px solid #444;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chess Nuts - API Server</h1>
+    <p>The API server is running.</p>
+
+    <div id="live-stats">
+        <h2>Live Admin Dashboard</h2>
+        <p><strong>Connected Users:</strong> <span id="connected-users-count">0</span></p>
+        <ul id="connected-users-list"></ul>
+
+        <p><strong>Active Games:</strong> <span id="active-games-count">0</span></p>
+        <ul id="active-games-list"></ul>
+    </div>
+
+    <div id="log-container">
+        <h2>Live Logs</h2>
+        <div id="log-box"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io("http://localhost:<%= port %>");
+
+        socket.on('admin:update', (data) => {
+            const { connectedUsers, activeGames } = data;
+
+            // Update connected users
+            const usersCountEl = document.getElementById('connected-users-count');
+            const usersListEl = document.getElementById('connected-users-list');
+            usersCountEl.textContent = connectedUsers.length;
+            usersListEl.innerHTML = connectedUsers.map(user => `<li>${user.username} (Socket ID: ${user.socketId})</li>`).join('');
+
+            // Update active games
+            const gamesCountEl = document.getElementById('active-games-count');
+            const gamesListEl = document.getElementById('active-games-list');
+            gamesCountEl.textContent = activeGames.length;
+            gamesListEl.innerHTML = activeGames.map(game => `<li>Game ID: ${game.gameId} | Players: ${game.players.white.username} vs ${game.players.black.username}</li>`).join('');
+        });
+
+        const logBox = document.getElementById('log-box');
+        socket.on('admin:log', (log) => {
+            const ts = log.timestamp || log.ts || new Date().toISOString();
+            const logEntry = document.createElement('div');
+            logEntry.textContent = `[${new Date(ts).toLocaleTimeString()}] ${log.message}`;
+            logBox.appendChild(logEntry);
+            logBox.scrollTop = logBox.scrollHeight; // Auto-scroll
+        });
+
+        // Request initial data
+        socket.on('connect', () => {
+            console.log('Connected to admin dashboard socket.');
+        });
+    </script>
+</body>
+</html>
